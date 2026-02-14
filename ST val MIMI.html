@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pour Léonore</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #3a0f2d, #5c102f, #7a143a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  padding: 50px;
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  max-width: 600px;
+}
+
+h1 { color: #ffd1dc; margin-bottom: 20px; }
+
+p { color: #ffe3ec; line-height: 1.6em; }
+
+.strong { color: white; font-weight: 600; }
+
+.dog-container {
+  position: relative;
+  margin-bottom: 30px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.countdown-container {
+  margin-top: 30px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.8s ease;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.countdown-container.show {
+  opacity: 1;
+  transform: scale(1);
+  max-height: 500px;
+}
+
+.countdown { font-size: 1.6em; font-weight: 600; letter-spacing: 2px; margin-bottom: 20px; }
+
+.label {
+  font-size: 0.8em;
+  color: #ff9bb3;
+  margin-top: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+#heartCollar path {
+  fill: #ff2e63;
+  stroke: #ffccd9;
+  stroke-width: 2;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+#heartCollar text {
+  font-family: 'Arial';
+  font-size: 20px;
+  font-weight: 700;
+  fill: white;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+#heartCollar:hover path {
+  transform: scale(1.1);
+  fill: #ff4d7d;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="dog-container">
+    <svg width="300" height="280" viewBox="0 0 300 280">
+      <path d="M50 100 Q30 60 75 45 Q90 90 70 145 Z" fill="#c2873a"/>
+      <path d="M250 100 Q270 60 225 45 Q210 90 230 145 Z" fill="#c2873a"/>
+      <ellipse cx="150" cy="140" rx="95" ry="85" fill="#e1b763"/>
+      <ellipse cx="115" cy="140" rx="14" ry="18" fill="#2b1a10"/>
+      <ellipse cx="185" cy="140" rx="14" ry="18" fill="#2b1a10"/>
+      <circle cx="120" cy="136" r="4" fill="white" opacity="0.8"/>
+      <circle cx="190" cy="136" r="4" fill="white" opacity="0.8"/>
+      <ellipse cx="150" cy="185" rx="45" ry="35" fill="#f2c37a"/>
+      <ellipse cx="150" cy="180" rx="18" ry="12" fill="#2b1a10"/>
+      <path d="M130 200 Q150 215 170 200" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g id="heartCollar" cursor="pointer">
+        <path d="M150 220 c -20,-25 -50,-5 -50,20 c0,25 50,35 50,35 c0,0 50,-10 50,-35 c0,-25 -30,-45 -50,-20 Z"/>
+        <text x="150" y="240">L+A</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="countdown-container" id="countdownBox">
+    <div class="countdown" id="countdown">-- : -- : -- : --</div>
+    <div class="label">Road to Amsterdam · 18/02 · 03:40</div>
+    <p>Coucou Léo, je sais que je ne fais pas tout ce que tu attends de moi et que tu me vois peut être comme un vieux mec mais laisse moi le temps d'être à 100% celui qui te faut. En attendant merci de m'aimer, d'accepter celui que je suis. Je deviendrai le meilleur pour toi parce que je t'aime beaucoup. PS : tu dois penser que c'est vraiment naze ce que je t'envoie là mais c'est l'idée qui m'est passée par la tête.</p>
+  </div>
+
+  <h1>Bonne Saint-Valentin my mimi.</h1>
+
+</div>
+
+<script>
+const targetDate = new Date(2026, 1, 18, 3, 40, 0);
+function updateCountdown() {
+  const now = new Date();
+  const diff = targetDate - now;
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML = "On part.";
+    return;
+  }
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  document.getElementById("countdown").innerHTML = `${days}j ${hours}h ${minutes}m ${seconds}s`;
+}
+function launchLove() {
+  const box = document.getElementById("countdownBox");
+  box.classList.add("show");
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+document.getElementById('heartCollar').addEventListener('click', launchLove);
+</script>
+
+</body>
+</html>
